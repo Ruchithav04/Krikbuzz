@@ -61,7 +61,7 @@ try {
   // Schedule upcoming matches
   await scheduleUpcomingMatches();
 
-  server.listen(port, () => {
+  server.listen(port, "0.0.0.0", () => {
     console.log(`Krikbuzz API running at http://localhost:${port}`);
 
     // Check automatic match generation and scheduling every minute.
