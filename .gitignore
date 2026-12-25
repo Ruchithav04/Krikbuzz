@@ -1,0 +1,31 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+dist-ssr/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Postman local data
+.postman/
+
+# Editor files
+.vscode/
+.idea/
+.DS_Store
+*.local
+
+# OS files
+Thumbs.db

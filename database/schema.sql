@@ -1,0 +1,61 @@
+CREATE DATABASE IF NOT EXISTS krikbuzz_db;
+USE krikbuzz_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('fan','admin') NOT NULL DEFAULT 'fan',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS matches (
+  id VARCHAR(40) PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  team_a VARCHAR(10) NOT NULL,
+  team_b VARCHAR(10) NOT NULL,
+  status ENUM('UPCOMING','LIVE','COMPLETED') DEFAULT 'LIVE',
+  innings TINYINT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS balls (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  match_id VARCHAR(40) NOT NULL,
+  seq BIGINT NOT NULL,
+  innings TINYINT NOT NULL,
+  over_number INT NOT NULL,
+  ball_number TINYINT NOT NULL,
+  batting_team VARCHAR(10) NOT NULL,
+  runs TINYINT NOT NULL DEFAULT 0,
+  wicket TINYINT NOT NULL DEFAULT 0,
+  extras TINYINT NOT NULL DEFAULT 0,
+  legal BOOLEAN NOT NULL DEFAULT TRUE,
+  commentary VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_match_seq(match_id,seq),
+  INDEX idx_match_innings(match_id,innings)
+);
+
+CREATE TABLE IF NOT EXISTS predictions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  match_id VARCHAR(40) NOT NULL,
+  innings TINYINT NOT NULL,
+  over_number INT NOT NULL,
+  bucket TINYINT NOT NULL,
+  points INT NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_prediction(user_id,match_id,innings,over_number),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  match_id VARCHAR(40) NOT NULL,
+  user_id BIGINT NOT NULL,
+  text VARCHAR(500) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_chat_user_time(user_id,created_at),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);

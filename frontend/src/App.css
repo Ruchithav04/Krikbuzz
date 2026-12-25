@@ -1,0 +1,433 @@
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d18;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+/* MAIN PAGE */
+.matches-page {
+  min-height: 100vh;
+  padding: 25px 5%;
+  background: #080d18;
+}
+
+/* HEADER */
+.matches-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0 30px;
+  border-bottom: 1px solid #202b3d;
+  margin-bottom: 35px;
+}
+
+.matches-header h1 {
+  font-size: 29px;
+  color: #fff;
+  letter-spacing: -1px;
+}
+
+.matches-header p {
+  color: #94a3b8;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* SECTION TITLE */
+.matches-container {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  font-size: 23px;
+}
+
+.section-title span {
+  background: #172438;
+  color: #4ade80;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* MATCH GRID */
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* MATCH CARD */
+.match-card {
+  background: linear-gradient(145deg, #172235, #101827);
+  border: 1px solid #26354b;
+  border-radius: 16px;
+  padding: 22px;
+  transition: 0.25s ease;
+}
+
+.match-card:hover {
+  transform: translateY(-5px);
+  border-color: #22c55e;
+  box-shadow: 0 10px 30px #0005;
+}
+
+.match-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.match-card-top span:first-child {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: bold;
+  background: #253247;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+/* STATUS */
+.status {
+  font-size: 11px;
+  font-weight: bold;
+  color: #fbbf24;
+  background: #3a301b;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+.status.live {
+  color: #4ade80;
+  background: #123522;
+}
+
+.status.completed {
+  color: #94a3b8;
+  background: #273244;
+}
+
+/* MATCH TITLE */
+.match-card h3 {
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+/* TEAMS */
+.teams {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #0b1322;
+  padding: 23px 10px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.teams div {
+  font-size: 25px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.teams strong {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* DETAILS */
+.match-card p {
+  color: #aab7c9;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* BUTTON */
+.match-card button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #16a34a;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.match-card button:hover {
+  background: #15803d;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .matches-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .matches-page {
+    padding: 18px;
+  }
+
+  .matches-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .matches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .matches-header h1 {
+    font-size: 24px;
+  }
+}
+.dashboard-back {
+  max-width: 1260px;
+  margin: 18px auto;
+  padding: 0 20px;
+}
+
+.dashboard-back button {
+  display: inline-block;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+/* Date-wise match tabs */
+
+.match-date-tabs {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 12px 2px 18px;
+  margin-bottom: 18px;
+  scrollbar-width: thin;
+}
+
+.match-date-tab {
+  flex: 0 0 auto;
+  min-width: 105px;
+  padding: 12px 16px;
+  border: 1px solid #303b4d;
+  border-radius: 10px;
+  background: #151f30;
+  color: #cbd5e1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: 0.2s ease;
+}
+
+.match-date-tab span {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.match-date-tab small {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.match-date-tab:hover {
+  border-color: #16a34a;
+}
+
+.match-date-tab.active {
+  background: #123b2a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.match-date-tab.active small {
+  color: #bbf7d0;
+}
+
+.selected-date-heading {
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .match-date-tabs {
+    gap: 8px;
+  }
+
+  .match-date-tab {
+    min-width: 90px;
+    padding: 11px 12px;
+  }
+}
+/* =================================
+   KRICKBUZZ MATCHES - MOBILE FIXES
+================================= */
+
+@media (max-width: 650px) {
+
+  .matches-page {
+    width: 100%;
+    padding: 14px 12px;
+    overflow-x: hidden;
+  }
+
+  .matches-header {
+    gap: 12px;
+    padding: 15px 0 22px;
+    margin-bottom: 22px;
+  }
+
+  .matches-header h1 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .matches-header p {
+    font-size: 13px;
+  }
+
+  .matches-container {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .section-title {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .section-title h2 {
+    font-size: 19px;
+  }
+
+  .section-title span {
+    padding: 7px 11px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  /* Date tabs */
+  .match-date-tabs {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 9px;
+    padding: 10px 2px 15px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .match-date-tab {
+    flex: 0 0 96px;
+    min-width: 96px;
+    padding: 11px 8px;
+  }
+
+  .match-date-tab span {
+    font-size: 14px;
+  }
+
+  /* Match cards */
+  .matches-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .match-card {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .match-card:hover {
+    transform: none;
+  }
+
+  .match-card-top {
+    margin-bottom: 17px;
+    gap: 8px;
+  }
+
+  .match-card h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  /* Team names */
+  .teams {
+    width: 100%;
+    gap: 8px;
+    padding: 19px 8px;
+    margin-bottom: 17px;
+  }
+
+  .teams div {
+    font-size: clamp(17px, 5vw, 23px);
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .teams strong {
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .match-card p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .match-card button {
+    min-height: 44px;
+  }
+
+  .dashboard-back {
+    padding: 0 12px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 380px) {
+
+  .matches-page {
+    padding: 12px 9px;
+  }
+
+  .match-card {
+    padding: 13px;
+  }
+
+  .matches-header h1 {
+    font-size: 20px;
+  }
+
+  .section-title h2 {
+    font-size: 17px;
+  }
+
+  .teams div {
+    font-size: 17px;
+  }
+}
