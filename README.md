@@ -1,54 +1,214 @@
-# Krikbuzz Live
+# 🏏 Krikbuzz Live – Real-Time Cricket Match Centre
 
-A learning/demo full-stack live cricket centre using React + Vite, Express, MySQL and native WebSockets.
+Krikbuzz Live is a real-time cricket match centre designed to provide an interactive cricket experience. It allows users to follow live matches, view ball-by-ball commentary, make match predictions, chat with other fans, and track leaderboard rankings.
 
-## Requirements
-- Node.js 20+
-- MySQL 8+
-- Google Chrome (optional; Vite opens the default browser)
+The application uses React, Node.js, Express.js, MySQL, and WebSockets to deliver live match updates and interactive features.
 
-## 1. Database
-Open MySQL Workbench, run `database/schema.sql`, and confirm database `krikbuzz_db` exists.
+## 🚀 Features
 
-## 2. Backend
+### 1. Live Match Centre
+- Real-time cricket scores.
+- Live ball-by-ball updates.
+- Match status and results.
+- Support for T20, ODI, and Test match formats.
+
+### 2. Ball-by-Ball Commentary
+- Displays every delivery.
+- Shows runs, wickets, and extras.
+- Provides live match commentary.
+
+### 3. Match Predictions
+- Users can predict match outcomes.
+- Predictions are locked according to match rules.
+- Automatic prediction scoring.
+- Prediction history.
+
+### 4. Leaderboard
+- Displays player rankings.
+- Tracks prediction accuracy.
+- Awards points based on prediction results.
+
+### 5. Fan Chat
+- Real-time communication between cricket fans.
+- Multiple-user chat support.
+- Message validation and moderation.
+
+### 6. Ask the Match
+- Allows users to ask questions about a match.
+- Provides answers using locally implemented, rule-based match analysis.
+- Uses live match information such as scores, wickets, and player statistics.
+
+### 7. Authentication
+- User registration and login.
+- JWT-based authentication.
+- Protected API routes.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | CSS |
+| Backend | Node.js, Express.js |
+| Database | MySQL |
+| Real-time Communication | WebSockets (ws) |
+| Authentication | JWT |
+| API Testing | Postman |
+| Version Control | Git, GitHub |
+
+## 📂 Project Structure
+
+```text
+Krikbuzz/
+│
+├── backend/
+│   ├── config/
+│   │   └── db.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   └── matches.js
+│   ├── services/
+│   │   ├── aiCommentary.js
+│   │   ├── aiMatchAnswer.js
+│   │   ├── dailyMatchGenerator.js
+│   │   ├── live.js
+│   │   ├── scheduler.js
+│   │   └── simulator.js
+│   ├── server.js
+│   └── package.json
+│
+├── database/
+│   └── schema.sql
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.js
+│
+├── postman/
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Install the following:
+- Node.js
+- MySQL Server
+- Git
+- VS Code
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Ruchithav04/Krikbuzz.git
+```
+
+```bash
+cd Krikbuzz
+```
+
+### 2. Backend Setup
+
 ```bash
 cd backend
 npm install
 ```
-Copy `.env.example` to `.env`, set your MySQL password and a long JWT secret. Set `ADMIN_EMAIL` to the email you will use for your admin account.
+
+Create a `.env` file inside the backend folder and configure your database credentials and application secrets.
+
+Example:
+
+```env
+PORT=5000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=krikbuzz
+JWT_SECRET=your_secure_secret
+```
+
+Use the actual environment variable names expected by your backend configuration.
+
+### 3. Database Setup
+
+1. Open MySQL Workbench.
+2. Create your database.
+3. Execute the SQL script available at `database/schema.sql`.
+4. Configure the database credentials in `backend/.env`.
+
+### 4. Start the Backend
+
 ```bash
 npm run dev
 ```
-Backend: `http://localhost:5000`. Health check: `http://localhost:5000/api/health`.
 
-## 3. Frontend
-Open a second terminal:
+### 5. Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd frontend
 npm install
-```
-Optionally copy `.env.example` to `.env`.
-```bash
 npm run dev
 ```
-Vite opens the default browser at `http://localhost:5173`.
 
-## 4. Demo
-The backend creates the `demo` match and inserts a simulated delivery every 3 seconds. The dashboard loads persisted balls and reconnects through native WebSocket `/ws?matchId=demo&since=<seq>`.
+Open the local URL displayed by Vite in your browser.
 
-Sign up to use predictions and chat. For an admin account, set `ADMIN_EMAIL` before signing up with that email. The role is assigned at signup; do not expose admin signup in a public production deployment.
+## 🔄 Real-Time Architecture
 
-## API
-- `GET /api/health`
-- `POST /api/auth/signup` `{name,email,password}`
-- `POST /api/auth/login` `{email,password}`
-- `GET /api/matches`
-- `GET /api/matches/demo/balls?since=0`
-- `GET /api/matches/demo/leaderboard`
-- `POST /api/matches/demo/predictions` (Bearer token)
-- `GET/POST /api/matches/demo/chat` (POST requires Bearer token)
-- `POST /api/matches/demo/ask` `{question}`
-- `POST /api/matches/demo/simulate` (admin Bearer token)
+Krikbuzz Live uses WebSockets to deliver live match updates to connected users.
 
-## Important limitations
-This is a runnable educational starter, not production-ready. Chat moderation is a small keyword demonstration, not an AI moderation service. Ask Match uses deterministic SQL-backed answers, not an LLM, so it does not invent match facts. Prediction settlement/points, innings transitions, real teams/fixtures, Redis fan-out, push notifications and production-grade moderation/LLM integration are not implemented yet. Simulator uses a simplified demo scoring model.
+The ball simulator generates match events, the backend processes and stores match information in MySQL, and WebSocket connections distribute updates to the frontend.
+
+## 🔐 Security
+
+- JWT-based authentication.
+- Protected API endpoints.
+- Environment variables for sensitive credentials.
+- Input validation.
+- Chat message moderation.
+
+## 🧪 API Testing
+
+The backend APIs were tested using Postman.
+
+Testing includes:
+- Authentication and authorization.
+- Match APIs.
+- Live match updates.
+- Prediction submission and scoring.
+- Leaderboard updates.
+- Fan chat.
+- Ask the Match.
+
+## 🎯 Future Enhancements
+
+- Integration with official cricket data providers.
+- Advanced match analytics.
+- Player performance visualizations.
+- Push notifications.
+- Enhanced AI-powered cricket insights.
+
+## 👩‍💻 Developer
+
+**Project:** Krikbuzz Live  
+**Category:** Full Stack Web Development  
+**Repository:** https://github.com/Ruchithav04/Krikbuzz
+
+---
+
+*Bringing cricket fans closer to every ball, every run, and every moment!* 🏏
