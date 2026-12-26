@@ -44,7 +44,7 @@ const server = http.createServer(app);
 // WebSocket
 attachWebSocket(server);
 
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 10000;
 
 try {
   // Check database connection
@@ -62,7 +62,7 @@ try {
   await scheduleUpcomingMatches();
 
   server.listen(port, "0.0.0.0", () => {
-    console.log(`Krikbuzz API running at http://localhost:${port}`);
+    console.log(`Krikbuzz API running on port ${port}`);
 
     // Check automatic match generation and scheduling every minute.
     setInterval(async () => {
